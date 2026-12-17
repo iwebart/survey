@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>楊語涵｜專業保險人・資產傳承與風險管理</title>
+  <meta name="description" content="楊語涵 — 專業保險人｜資產傳承與風險管理｜用專業捍衛承諾，用同理守護幸福。成為您一輩子的財務安全後盾。">
+  <style>
+    /* ==========================================================================
+       1. 設計系統與色彩變數 (Design Tokens & Theme Variables)
+       ========================================================================== */
+    :root {
+      /* 品牌核心色系：深邃海軍藍 & 香檳暖金 & 象牙白 */
+      --navy-950: #0A111F;
+      --navy-900: #0F1E36;
+      --navy-800: #162947;
+      --navy-700: #213B63;
+      --gold-600: #A37B35;
+      --gold-500: #B88E44;
+      --gold-400: #D4AF63;
+      --gold-200: #EFE2C4;
+      --gold-100: #F9F4E8;
+
+      /* 明亮專業模式 (Light Mode - Ivory & Warm White) */
+      --bg-primary: #FAF8F5;
+      --bg-secondary: #FFFFFF;
+      --bg-tertiary: #F3EFE8;
+      --bg-hero: linear-gradient(145deg, #0F1E36 0%, #162947 58%, #1E3860 100%);
+      --text-primary: #0F1E36;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --text-inverse: #FFFFFF;
+      --border-color: rgba(15, 30, 54, 0.1);
+      --border-gold: rgba(184, 142, 68, 0.42);
+      --card-shadow: 0 10px 30px -5px rgba(15, 30, 54, 0.06), 0 4px 12px -2px rgba(15, 30, 54, 0.03);
+      --card-shadow-hover: 0 20px 40px -10px rgba(15, 30, 54, 0.12), 0 8px 16px -4px rgba(184, 142, 68, 0.16);
+      --header-bg: rgba(250, 248, 245, 0.92);
+      --accent-badge-bg: rgba(184, 142, 68, 0.14);
+      --accent-badge-text: #8F6D2B;
+
+      /* 排版與間距 */
+      --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --transition-base: all 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --header-height: 72px;
+    }
+
+    /* 深邃尊榮模式 (Dark Mode - Deep Obsidian & Luminous Champagne Gold) */
+    [data-theme="dark"] {
+      --bg-primary: #0A111F;
+      --bg-secondary: #131E32;
+      --bg-tertiary: #192740;
+      --bg-hero: linear-gradient(145deg, #060B14 0%, #0D182B 58%, #14243E 100%);
+      --text-primary: #F4F1EA;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-inverse: #FFFFFF;
+      --border-color: rgba(212, 175, 99, 0.18);
+      --border-gold: rgba(212, 175, 99, 0.45);
+      --card-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.45);
+      --card-shadow-hover: 0 22px 44px -8px rgba(0, 0, 0, 0.6), 0 0 22px rgba(212, 175, 99, 0.16);
+      --header-bg: rgba(10, 17, 31, 0.92);
+      --accent-badge-bg: rgba(212, 175, 99, 0.16);
+      --accent-badge-text: #D4AF63;
+    }
+
+    /* ==========================================================================
+       2. 基礎重置與全域樣式 (Reset & Base Typography)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      scroll-padding-top: var(--header-height);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* 容器系統 (Mobile-First Container) */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 2rem;
+      }
+    }
+
+    /* 區塊通用樣式 */
+    .section {
+      padding: 4.5rem 0;
+      position: relative;
+    }
+
+    @media (min-width: 992px) {
+      .section {
+        padding: 6.5rem 0;
+      }
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .section-header {
+        margin-bottom: 4rem;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-500);
+      background-color: var(--accent-badge-bg);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.875rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    @media (min-width: 768px) {
+      .section-title {
+        font-size: 2.5rem;
+      }
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .gold-divider {
+      width: 56px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-500), var(--gold-400));
+      margin: 1.25rem auto 0;
+      border-radius: 3px;
+    }
+
+    /* ==========================================================================
+       3. 頂部導覽列與閱讀進度條 (Sticky Header & Scroll Progress)
+       ========================================================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-height);
+      background-color: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+      transition: var(--transition-base);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-600), var(--gold-400));
+      transition: width 0.1s linear;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 1002;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      border: 1.5px solid var(--gold-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-400);
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 30, 54, 0.2);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-tagline {
+      font-size: 0.75rem;
+      color: var(--gold-500);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    /* 桌面與行動版導覽操作區 */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-desktop {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .nav-desktop {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        margin-right: 0.5rem;
+      }
+    }
+
+    .nav-link {
+      padding: 0.5rem 0.85rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      position: relative;
+      transition: var(--transition-base);
+    }
+    /* 頂部功能控制按鈕 (背景音樂 & 主題切換) */
+    .control-pill-btn {
+      height: 40px;
+      padding: 0 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      transition: var(--transition-base);
+      z-index: 1002;
+      white-space: nowrap;
+    }
+
+    .control-pill-btn:hover {
+      border-color: var(--gold-500);
+      color: var(--gold-500);
+    }
+
+    .control-pill-btn.is-playing {
+      border-color: var(--gold-500);
+      background-color: var(--accent-badge-bg);
+      color: var(--gold-500);
+    }
+
+    .control-label-desktop {
+      display: none;
+    }
+
+    @media (min-width: 600px) {
+      .control-label-desktop {
+        display: inline;
+      }
+    }
+
+    /* 動態音樂均衡器長條 (Equalizer Bars) */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      width: 14px;
+      justify-content: center;
+    }
+
+    .eq-bar {
+      width: 2.5px;
+      height: 4px;
+      background-color: currentColor;
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .eq-bar:nth-child(2) { height: 9px; }
+    .eq-bar:nth-child(3) { height: 6px; }
+
+    .is-playing .eq-bar {
+      animation: eqBounce 0.9s ease-in-out infinite alternate;
+    }
+
+    .is-playing .eq-bar:nth-child(1) { animation-delay: 0.1s; }
+    .is-playing .eq-bar:nth-child(2) { animation-delay: 0.35s; }
+    .is-playing .eq-bar:nth-child(3) { animation-delay: 0.2s; }
+
+    @keyframes eqBounce {
+      0% { height: 3px; }
+      50% { height: 14px; }
+      100% { height: 6px; }
+    }
+
+    /* 漢堡選單按鈕 (Mobile Only) */
+    .menu-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1002;
+      transition: var(--transition-base);
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--gold-500);
+      color: var(--gold-500);
+    }
+
+    @media (min-width: 1024px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* 手機版側滑/下拉抽屜選單 */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 17, 32, 0.6);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition-base);
+      z-index: 998;
+    }
+
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 1.5rem 1.25rem 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      transform: translateY(-110%);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 999;
+      border-bottom-left-radius: var(--radius-lg);
+      border-bottom-right-radius: var(--radius-lg);
+    }
+
+    .mobile-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--bg-tertiary);
+      transition: var(--transition-base);
+    }
+
+    .mobile-nav-link:hover,
+    .mobile-nav-link.active {
+      background-color: var(--accent-badge-bg);
+      color: var(--gold-500);
+      border-left: 4px solid var(--gold-500);
+    }
+
+    .mobile-drawer-cta {
+      margin-top: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.95rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--gold-600), var(--gold-500));
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 8px 20px rgba(197, 160, 89, 0.35);
+    }
+
+    /* ==========================================================================
+       4. 首屏視覺區 (Hero Section)
+       ========================================================================== */
+    .hero {
+      padding-top: calc(var(--header-height) + 3rem);
+      padding-bottom: 4.5rem;
+      background: var(--bg-hero);
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding-top: calc(var(--header-height) + 5rem);
+        padding-bottom: 6rem;
+      }
+    }
+
+    /* 背景幾何光暈裝飾 */
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.45;
+      background-image:
+        radial-gradient(circle at 85% 20%, rgba(197, 160, 89, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 10% 85%, rgba(33, 59, 99, 0.6) 0%, transparent 50%);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: rgba(197, 160, 89, 0.16);
+      border: 1px solid rgba(216, 183, 117, 0.45);
+      color: var(--gold-400);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #FFFFFF;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 2.75rem;
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .hero-title {
+        font-size: 3.15rem;
+      }
+    }
+
+    .hero-title-highlight {
+      display: block;
+      background: linear-gradient(90deg, #F3DFB3 0%, #C5A059 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top: 0.25rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.0625rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 2rem;
+      max-width: 580px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--gold-400);
+      font-weight: 600;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 540px) {
+      .hero-cta-group {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .btn-primary-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.95rem 1.85rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--gold-600) 0%, var(--gold-500) 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 10px 25px rgba(197, 160, 89, 0.35);
+      transition: var(--transition-base);
+    }
+
+    .btn-primary-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(197, 160, 89, 0.5);
+    }
+
+    .btn-secondary-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.95rem 1.75rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 1rem;
+      backdrop-filter: blur(8px);
+      transition: var(--transition-base);
+    }
+
+    .btn-secondary-glass:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--gold-400);
+      color: var(--gold-400);
+    }
+
+    /* 首屏右側：個人形象照尊榮畫框與顧問信任銘牌 */
+    .hero-portrait-wrapper {
+      position: relative;
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .portrait-frame {
+      position: relative;
+      border-radius: var(--radius-xl);
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(212, 175, 99, 0.65) 0%, rgba(184, 142, 68, 0.2) 50%, rgba(212, 175, 99, 0.55) 100%);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45), 0 0 32px rgba(212, 175, 99, 0.18);
+    }
+
+    .portrait-inner {
+      position: relative;
+      border-radius: calc(var(--radius-xl) - 6px);
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background-color: var(--navy-900);
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .portrait-frame:hover .portrait-img {
+      transform: scale(1.03);
+    }
+
+    .portrait-overlay-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10, 17, 31, 0.94) 0%,
+        rgba(10, 17, 31, 0.45) 36%,
+        transparent 68%
+      );
+      pointer-events: none;
+    }
+
+    .portrait-caption-card {
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      bottom: 1rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 30, 54, 0.82);
+      border: 1px solid rgba(212, 175, 99, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .portrait-caption-info h2 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.15rem;
+    }
+
+    .portrait-caption-info p {
+      font-size: 0.825rem;
+      color: var(--gold-400);
+      font-weight: 600;
+    }
+
+    .portrait-shield-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(212, 175, 99, 0.18);
+      border: 1px solid rgba(212, 175, 99, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-400);
+      flex-shrink: 0;
+    }
+
+    /* 首屏下方信任數據列 */
+    .hero-stats-strip {
+      margin-top: 2.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .stat-mini-box {
+      text-align: left;
+    }
+
+    .stat-mini-value {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-400);
+      line-height: 1.25;
+    }
+
+    @media (min-width: 640px) {
+      .stat-mini-value {
+        font-size: 1.45rem;
+      }
+    }
+
+    .stat-mini-label {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 0.2rem;
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       5. 關於我 (About Me Section)
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .about-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 4rem;
+      }
+    }
+
+    .about-story {
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      line-height: 1.9;
+    }
+
+    .about-story p {
+      margin-bottom: 1.35rem;
+    }
+
+    .about-story p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-highlight-text {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .quote-box {
+      margin-top: 2rem;
+      padding: 1.5rem 1.75rem;
+      border-left: 4px solid var(--gold-500);
+      background-color: var(--bg-tertiary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      position: relative;
+    }
+
+    .quote-box p {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .quote-author {
+      display: block;
+      margin-top: 0.65rem;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--gold-500);
+    }
+
+    /* 右側核心理念卡片 */
+    .pillars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .pillar-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition-base);
+      display: flex;
+      gap: 1.15rem;
+      align-items: flex-start;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .pillar-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      color: var(--gold-400);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       6. 核心專業與服務項目 (Core Expertise Section)
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 680px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.75rem;
+      }
+    }
+
+    .service-card {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.75rem;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition-base);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--navy-800), var(--gold-500));
+      opacity: 0.75;
+      transition: var(--transition-base);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-gold);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+      height: 5px;
+    }
+
+    .service-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.35rem;
+    }
+
+    .service-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background-color: var(--accent-badge-bg);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-base);
+    }
+
+    .service-card:hover .service-icon-wrap {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      color: var(--gold-400);
+      transform: scale(1.05);
+    }
+
+    .service-num {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold-500);
+      opacity: 0.45;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      font-size: 0.975rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .service-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold-500);
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+      transition: var(--transition-base);
+    }
+
+    .service-card:hover .service-action {
+      gap: 0.65rem;
+      color: var(--gold-600);
+    }
+
+    /* ==========================================================================
+       7. 職涯展望與合作邀請 (Vision & Partnership Section)
+       ========================================================================== */
+    .vision-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (min-width: 900px) {
+      .vision-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.75rem;
+      }
+    }
+
+    .vision-card {
+      background-color: var(--bg-secondary);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.65rem;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition-base);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .vision-card:hover,
+    .vision-card.is-selected {
+      border-color: var(--gold-500);
+      transform: translateY(-5px);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .vision-card.is-selected {
+      background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--accent-badge-bg) 100%);
+    }
+
+    .vision-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-badge-text);
+      background-color: var(--accent-badge-bg);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+    }
+
+    .vision-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      color: var(--gold-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .vision-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .vision-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .vision-detail-box {
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border-gold);
+      font-size: 0.875rem;
+      color: var(--text-primary);
+    }
+
+    .vision-detail-box strong {
+      color: var(--gold-500);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    /* 邀請橫幅 (Invitation Banner) */
+    .invitation-banner {
+      background: var(--bg-hero);
+      color: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 2.25rem 1.75rem;
+      border: 1px solid rgba(216, 183, 117, 0.4);
+      box-shadow: 0 20px 45px rgba(15, 30, 54, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 860px) {
+      .invitation-banner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        padding: 2.75rem 3rem;
+      }
+    }
+
+    .invitation-text {
+      max-width: 680px;
+    }
+
+    .invitation-text h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-400);
+      margin-bottom: 0.5rem;
+    }
+
+    .invitation-text p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* ==========================================================================
+       8. 互動諮詢與聯繫表單 (Contact & Consultation Section)
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 960px) {
+      .contact-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .contact-info-card {
+      background: var(--bg-hero);
+      color: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 2.25rem 1.75rem;
+      border: 1px solid rgba(216, 183, 117, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--card-shadow);
+    }
+
+    @media (min-width: 640px) {
+      .contact-info-card {
+        padding: 2.75rem 2.25rem;
+      }
+    }
+
+    .contact-info-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      color: #FFFFFF;
+    }
+
+    .contact-info-card > div > p {
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 0.98rem;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-method-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .contact-method-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .contact-method-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(197, 160, 89, 0.2);
+      color: var(--gold-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-method-label {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.7);
+      display: block;
+    }
+
+    .contact-method-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .copy-btn {
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(197, 160, 89, 0.22);
+      border: 1px solid rgba(216, 183, 117, 0.45);
+      color: var(--gold-400);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: var(--transition-base);
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background: var(--gold-500);
+      color: #FFFFFF;
+    }
+
+    .promise-note {
+      padding: 1.15rem;
+      border-radius: var(--radius-md);
+      background: rgba(197, 160, 89, 0.14);
+      border: 1px solid rgba(216, 183, 117, 0.35);
+      font-size: 0.875rem;
+      color: var(--gold-200);
+      line-height: 1.65;
+    }
+
+    /* 表單樣式 */
+    .contact-form-card {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 2rem 1.5rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    @media (min-width: 640px) {
+      .contact-form-card {
+        padding: 2.75rem 2.5rem;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1.35rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.925rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .required-star {
+      color: var(--gold-500);
+      margin-left: 0.2rem;
+    }
+
+    /* 互動主題選擇膠囊群組 */
+    .topic-pills {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 520px) {
+      .topic-pills {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .topic-pill {
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      transition: var(--transition-base);
+    }
+
+    .topic-pill:hover {
+      border-color: var(--gold-500);
+      color: var(--text-primary);
+    }
+
+    .topic-pill.active {
+      border-color: var(--gold-500);
+      background-color: var(--accent-badge-bg);
+      color: var(--text-primary);
+    }
+
+    .topic-radio-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-500);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .topic-pill.active .topic-radio-dot::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--gold-500);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 560px) {
+      .form-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      transition: var(--transition-base);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.18);
+    }
+
+    .form-control.has-error {
+      border-color: #DC2626;
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 0.82rem;
+      color: #DC2626;
+      margin-top: 0.35rem;
+      font-weight: 500;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+      border: 1.5px solid var(--gold-500);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      box-shadow: 0 10px 25px rgba(15, 30, 54, 0.2);
+      transition: var(--transition-base);
+    }
+
+    .submit-btn:hover {
+      background: linear-gradient(135deg, var(--gold-600) 0%, var(--gold-500) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(197, 160, 89, 0.35);
+    }
+
+    /* 表單送出成功回饋框 */
+    .form-feedback {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      background-color: var(--accent-badge-bg);
+      border: 1.5px solid var(--gold-500);
+      color: var(--text-primary);
+      animation: fadeInUp 0.4s ease forwards;
+    }
+
+    .form-feedback.show {
+      display: block;
+    }
+
+    .form-feedback h4 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--gold-500);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .form-feedback p {
+      font-size: 0.925rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       9. 頁尾與浮動按鈕 (Footer, Toast & Back-to-Top)
+       ========================================================================== */
+    .footer {
+      background-color: var(--navy-950);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 3.5rem 0 2.5rem;
+      border-top: 1px solid rgba(216, 183, 117, 0.25);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .footer-brand h2 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: #FFFFFF;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      color: var(--gold-400);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.925rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-400);
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.825rem;
+      color: rgba(255, 255, 255, 0.55);
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    /* 回到頂部按鈕 */
+    .back-to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.5rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      border: 1.5px solid var(--gold-500);
+      color: var(--gold-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(15px);
+      transition: var(--transition-base);
+      z-index: 950;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--gold-500);
+      color: #FFFFFF;
+      transform: translateY(-3px);
+    }
+
+    /* 複製成功提示 Toast */
+    .toast-notification {
+      position: fixed;
+      bottom: 5.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--navy-900);
+      color: #FFFFFF;
+      border: 1px solid var(--gold-400);
+      padding: 0.75rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition-base);
+      z-index: 1100;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .toast-notification.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       10. 滾動漸入動畫 (Scroll Reveal Animations)
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 背景音樂音訊元素 (使用者點擊開關後播放) -->
+  <audio id="bg-music" loop preload="none">
+    <source src="https://img.ai365.fans/artworks/6d0aa1d2-92e3-4e26-87c0-abf8eda3540f/0z8bwkyww1dh.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 頂部固定導覽列 (Sticky Header) -->
+  <header class="header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="楊語涵 個人品牌首頁">
+        <div class="brand-mark">
+          <!-- 精緻盾牌徽章 SVG -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">楊語涵</span>
+          <span class="brand-tagline">資產傳承與風險管理</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <!-- 桌面版導覽列 -->
+        <nav class="nav-desktop" aria-label="主導覽選單">
+          <a href="#about" class="nav-link" data-section="about">關於我</a>
+          <a href="#expertise" class="nav-link" data-section="expertise">核心服務</a>
+          <a href="#vision" class="nav-link" data-section="vision">職涯展望</a>
+          <a href="#contact" class="nav-cta-btn">立即聯繫</a>
+        </nav>
+
+        <!-- 背景音樂開關按鈕 -->
+        <button type="button" class="control-pill-btn" id="musicToggle" aria-pressed="false" aria-label="切換背景音樂播放" title="開啟或關閉背景音樂">
+          <span class="eq-bars" aria-hidden="true">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </span>
+          <span class="control-label-desktop" id="musicStatusText">音樂：關閉</span>
+        </button>
+
+        <!-- 深淺主題切換按鈕 -->
+        <button type="button" class="control-pill-btn" id="themeToggle" aria-label="切換深色或淺色配色" title="切換深色 / 淺色配色模式">
+          <!-- 太陽圖示 (深色模式時顯示，提示切換至淺色) -->
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <!-- 月亮圖示 (淺色模式時顯示，提示切換至深色) -->
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span class="control-label-desktop" id="themeStatusText">淺色</span>
+        </button>
+
+        <!-- 手機版漢堡選單按鈕 -->
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg id="iconMenuOpen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <svg id="iconMenuClose" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </header>
+
+  <!-- 手機版抽屜背景遮罩與選單 -->
+  <div class="mobile-drawer-backdrop" id="drawerBackdrop"></div>
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="行動版導覽選單">
+    <ul class="mobile-nav-list">
+      <li>
+        <a href="#about" class="mobile-nav-link" data-section="about">
+          <span>關於我｜財務安全後盾</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="#expertise" class="mobile-nav-link" data-section="expertise">
+          <span>核心專業與服務項目</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="#vision" class="mobile-nav-link" data-section="vision">
+          <span>職涯展望與合作邀請</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </li>
+    </ul>
+    <a href="#contact" class="mobile-drawer-cta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>立即預約一對一諮詢</span>
+    </a>
+  </nav>
+
+  <main id="top">
+    <!-- ======================================================================
+         1. 首屏視覺區 (Hero Section)
+         ====================================================================== -->
+    <section class="hero">
+      <div class="hero-bg-pattern" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <!-- 左側核心主張 -->
+        <div class="reveal">
+          <div class="hero-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>專業保險人｜資產傳承與風險管理</span>
+          </div>
+          <h1 class="hero-title">
+            用專業捍衛承諾，
+            <span class="hero-title-highlight">用同理守護幸福</span>
+          </h1>
+          <p class="hero-subtitle">
+            <strong>楊語涵 — 成為您一輩子的財務安全後盾。</strong>深耕金融保險與資產規劃領域，為無數家庭與企業在面對不確定的未來時，量身打造最堅實的風險防護網。
+          </p>
+          <div class="hero-cta-group">
+            <a href="#contact" class="btn-primary-gold">
+              <span>預約一對一諮詢</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#expertise" class="btn-secondary-glass">
+              <span>探索核心服務</span>
+            </a>
+          </div>
+
+          <div class="hero-stats-strip">
+            <div class="stat-mini-box">
+              <div class="stat-mini-value">100+ 家庭</div>
+              <div class="stat-mini-label">客製化資產與風險保障佈局</div>
+            </div>
+            <div class="stat-mini-box">
+              <div class="stat-mini-value">多項證照</div>
+              <div class="stat-mini-label">金融保險與稅務傳承專業認證</div>
+            </div>
+            <div class="stat-mini-box">
+              <div class="stat-mini-value">全力捍衛</div>
+              <div class="stat-mini-label">關鍵時刻爭取最適理賠權益</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側個人形象照尊榮畫框 -->
+        <div class="hero-portrait-wrapper reveal">
+          <div class="portrait-frame">
+            <div class="portrait-inner">
+              <img
+                src="https://img.ai365.fans/cdn-cgi/image/width=1400,quality=90,format=auto/artworks/6d0aa1d2-92e3-4e26-87c0-abf8eda3540f/flmmf09p3p.jpg"
+                alt="楊語涵｜專業保險人・資產傳承與風險管理顧問形象照"
+                class="portrait-img"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x1000/0F1E36/D4AF63?text=%E6%A5%8A%E8%AA%9E%E6%B6%B5+%E5%B0%88%E6%A5%AD%E4%BF%9D%E9%9A%AA%E4%BA%BA';"
+              >
+              <div class="portrait-overlay-gradient" aria-hidden="true"></div>
+              <div class="portrait-caption-card">
+                <div class="portrait-caption-info">
+                  <h2>楊語涵</h2>
+                  <p>專業保險人｜資產傳承與風險管理</p>
+                </div>
+                <div class="portrait-shield-badge" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. 關於我 (About Me Section)
+         ====================================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">ABOUT ME｜成為您一輩子的財務安全後盾</span>
+          <h2 class="section-title">一份對未來的深刻承諾與守護</h2>
+          <div class="gold-divider"></div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story reveal">
+            <p>
+              我是<span class="about-highlight-text">楊語涵</span>，一名深耕領域、擁有多項專業證照的保險從業人。在金融保險與資產規劃的道路上，我始終秉持著<span class="about-highlight-text">「用專業捍衛承諾，用同理守護幸福」</span>的初衷，協助無數個家庭與企業在面對不確定的未來時，建立起最堅實的防護網。
+            </p>
+            <p>
+              至今，我已成功協助<span class="about-highlight-text">上百個家庭完成客製化的資產規劃、風險保障佈局，以及長遠的財務目標設定</span>；並在關鍵時刻發揮專業，為客戶爭取最適理賠，將風險轉嫁。
+            </p>
+            <p>
+              對我而言，保險不只是商品，而是一份對未來的深刻承諾與守護。
+            </p>
+
+            <blockquote class="quote-box">
+              <p>「保險不只是商品，而是一份對未來的深刻承諾與守護。用專業捍衛承諾，用同理守護幸福。」</p>
+              <cite class="quote-author">— 楊語涵｜專業保險人・資產傳承與風險管理顧問</cite>
+            </blockquote>
+          </div>
+
+          <!-- 核心理念卡片 -->
+          <div class="pillars-stack reveal">
+            <div class="pillar-card">
+              <div class="pillar-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <h3>客觀診斷・精準配置</h3>
+                <p>不推銷單一商品，而是從家庭與企業的整體財務結構出發，找出真正的風險缺口，讓每一分保費都花在刀口上。</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </div>
+              <div>
+                <h3>高度同理・終身陪伴</h3>
+                <p>人生每個階段都有不同的責任與課題，從成家立業、子女教育到退休傳承，陪伴您動態調整最合適的防護網。</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <h3>關鍵時刻・捍衛權益</h3>
+                <p>理賠是檢驗保險價值的關鍵時刻。憑藉紮實的條款解析與實務經驗，在您最需要時挺身而出爭取最適權益。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. 核心專業與服務項目 (Core Expertise Section)
+         ====================================================================== -->
+    <section class="section section-alt" id="expertise">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">CORE EXPERTISE</span>
+          <h2 class="section-title">核心專業與服務項目</h2>
+          <p class="section-subtitle">深度整合財務診斷與風險管理，提供全方位的專業諮詢服務</p>
+          <div class="gold-divider"></div>
+        </div>
+
+        <div class="services-grid">
+          <!-- 服務 1 -->
+          <article class="service-card reveal">
+            <div class="service-card-top">
+              <div class="service-icon-wrap" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                  <polyline points="10 9 9 9 8 9"/>
+                </svg>
+              </div>
+              <span class="service-num">01</span>
+            </div>
+            <h3>複雜保單檢視與重組</h3>
+            <p>精準診斷現有保障缺口，優化資產配置效益，剔除重複或過時條款，讓每一分預算發揮最大價值。</p>
+            <a href="#contact" class="service-action select-topic-link" data-topic="保單檢視與重組">
+              <span>預約保單健診</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </article>
+
+          <!-- 服務 2 -->
+          <article class="service-card reveal">
+            <div class="service-card-top">
+              <div class="service-icon-wrap" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23"/>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+              </div>
+              <span class="service-num">02</span>
+            </div>
+            <h3>稅務與資產傳承規劃</h3>
+            <p>專為高資產客戶量身打造富及三代的傳承方案，善用金融工具預留稅源、指定受益，兼顧安全、稅務與家族和諧。</p>
+            <a href="#contact" class="service-action select-topic-link" data-topic="稅務與資產傳承">
+              <span>諮詢傳承規劃</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </article>
+
+          <!-- 服務 3 -->
+          <article class="service-card reveal">
+            <div class="service-card-top">
+              <div class="service-icon-wrap" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                </svg>
+              </div>
+              <span class="service-num">03</span>
+            </div>
+            <h3>企業團保與風險防火牆</h3>
+            <p>協助企業主規劃員工福祉、職災補償轉嫁與法規風險防護網，留住核心人才並強化企業永續經營韌性。</p>
+            <a href="#contact" class="service-action select-topic-link" data-topic="企業團保與講座">
+              <span>規劃企業防護網</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </article>
+
+          <!-- 服務 4 -->
+          <article class="service-card reveal">
+            <div class="service-card-top">
+              <div class="service-icon-wrap" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </div>
+              <span class="service-num">04</span>
+            </div>
+            <h3>敏銳溝通與權益爭取</h3>
+            <p>以高度同理心傾聽需求，並憑藉專業實力與條款精準判讀，在理賠與權益爭取上做客戶最強大的後盾。</p>
+            <a href="#contact" class="service-action select-topic-link" data-topic="保單檢視與重組">
+              <span>聯繫專業顧問</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. 職涯展望與合作邀請 (Vision & Partnership Section)
+         ====================================================================== -->
+    <section class="section" id="vision">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">VISION & PARTNERSHIP</span>
+          <h2 class="section-title">職涯展望與合作邀請</h2>
+          <p class="section-subtitle">展望未來，我將持續深化專業，並致力於推動以下三大領域的合作與發展：</p>
+          <div class="gold-divider"></div>
+        </div>
+
+        <div class="vision-grid">
+          <!-- 領域 1 -->
+          <div class="vision-card is-selected reveal" data-vision-topic="稅務與資產傳承">
+            <span class="vision-tag">領域一｜私人財富與家族守護</span>
+            <div class="vision-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>高資產個人與家族</h3>
+            <p>提供一站式資產配置、風險防護與傳承規劃服務，協助家族建立穩健的財富護城河與世代傳承藍圖。</p>
+            <div class="vision-detail-box">
+              <strong>合作模式亮點：</strong>
+              專屬家族保單架構盤點、退休現金流規劃、稅務預留與資產保全專案諮詢。
+            </div>
+          </div>
+
+          <!-- 領域 2 -->
+          <div class="vision-card reveal" data-vision-topic="企業團保與講座">
+            <span class="vision-tag">領域二｜企業賦能與跨界結盟</span>
+            <div class="vision-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </div>
+            <h3>企業與跨界合作</h3>
+            <p>探索企業團保方案、講座分享或跨領域專業資源整合，攜手會計師、律師、地政士與企業主共創雙贏。</p>
+            <div class="vision-detail-box">
+              <strong>合作模式亮點：</strong>
+              企業員工福利與雇主責任規劃、財商與風險管理專題講座、異業專業顧問轉介聯盟。
+            </div>
+          </div>
+
+          <!-- 領域 3 -->
+          <div class="vision-card reveal" data-vision-topic="團隊招募與交流">
+            <span class="vision-tag">領域三｜人才培育與團隊共好</span>
+            <div class="vision-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>優質團隊招募與培育</h3>
+            <p>尋找志同道合、重視專業與溫度的夥伴，共同打造具備權威形象與高信任度的卓越團隊。</p>
+            <div class="vision-detail-box">
+              <strong>合作模式亮點：</strong>
+              系統化金融保險培訓、一對一實戰陪談指導、高信任度個人品牌打造支持。
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部邀請橫幅 -->
+        <div class="invitation-banner reveal">
+          <div class="invitation-text">
+            <h3>期待與您開啟一場有溫度的專業對話</h3>
+            <p>如果您正在尋找值得信賴的財務安全後盾，或是期待在保險事業上攜手並進，歡迎隨時與我聯繫交流！</p>
+          </div>
+          <a href="#contact" class="btn-primary-gold" style="flex-shrink: 0;">
+            <span>立即預約交流</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. 互動諮詢與聯繫表單 (Contact & Consultation Section)
+         ====================================================================== -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">CONTACT & CONSULTATION</span>
+          <h2 class="section-title">預約一對一專業諮詢與交流</h2>
+          <p class="section-subtitle">無論是保單檢視、資產傳承規劃、企業合作或職涯交流，皆歡迎留下您的需求，我將於 24 小時內親自與您聯繫。</p>
+          <div class="gold-divider"></div>
+        </div>
+
+        <div class="contact-grid">
+          <!-- 左側聯繫名片與一鍵複製 -->
+          <div class="contact-info-card reveal">
+            <div>
+              <h3>楊語涵｜專屬顧問聯繫名片</h3>
+              <p>每一次的諮詢，都是一份責任的開始。所有諮詢內容皆嚴格保密，為您提供客觀、清晰且無壓力的規劃建議。</p>
+
+              <div class="contact-methods">
+                <div class="contact-method-item">
+                  <div class="contact-method-left">
+                    <div class="contact-method-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    </div>
+                    <div>
+                      <span class="contact-method-label">LINE ID</span>
+                      <span class="contact-method-value" id="lineIdText">ra-yang</span>
+                    </div>
+                  </div>
+                  <button type="button" class="copy-btn" data-copy="ra-yang">複製 LINE ID</button>
+                </div>
+
+                <div class="contact-method-item">
+                  <div class="contact-method-left">
+                    <div class="contact-method-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <div>
+                      <span class="contact-method-label">服務範圍</span>
+                      <span class="contact-method-value">全台高資產與企業客戶（支援線上視訊諮詢）</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="promise-note">
+              <strong>顧問服務承諾：</strong>秉持「用專業捍衛承諾，用同理守護幸福」，提供免費初步保單架構健診與 45 分鐘一對一財務風險諮詢。
+            </div>
+          </div>
+
+          <!-- 右側互動預約表單 -->
+          <div class="contact-form-card reveal">
+            <form id="consultationForm" novalidate>
+              <div class="form-group">
+                <label class="form-label">1. 請選擇您想諮詢或交流的主題 <span class="required-star">*</span></label>
+                <input type="hidden" id="selectedTopic" name="topic" value="保單檢視與重組">
+                <div class="topic-pills" role="radiogroup" aria-label="諮詢主題選擇">
+                  <button type="button" class="topic-pill active" data-value="保單檢視與重組" role="radio" aria-checked="true">
+                    <span class="topic-radio-dot"></span>
+                    <span>保單檢視與重組</span>
+                  </button>
+                  <button type="button" class="topic-pill" data-value="稅務與資產傳承" role="radio" aria-checked="false">
+                    <span class="topic-radio-dot"></span>
+                    <span>稅務與資產傳承</span>
+                  </button>
+                  <button type="button" class="topic-pill" data-value="企業團保與講座" role="radio" aria-checked="false">
+                    <span class="topic-radio-dot"></span>
+                    <span>企業團保與講座</span>
+                  </button>
+                  <button type="button" class="topic-pill" data-value="團隊招募與交流" role="radio" aria-checked="false">
+                    <span class="topic-radio-dot"></span>
+                    <span>團隊招募與交流</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="clientName" class="form-label">2. 您的稱呼 <span class="required-star">*</span></label>
+                  <input type="text" id="clientName" name="name" class="form-control" placeholder="例如：陳先生 / 林小姐" required>
+                  <span class="error-msg" id="nameError">請輸入您的姓名或稱呼</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="clientContact" class="form-label">3. 聯絡電話或 LINE ID <span class="required-star">*</span></label>
+                  <input type="text" id="clientContact" name="contact" class="form-control" placeholder="方便聯繫您的號碼或 LINE ID" required>
+                  <span class="error-msg" id="contactError">請提供聯絡電話或 LINE ID</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="preferredTime" class="form-label">4. 偏好諮詢方式與時段</label>
+                <select id="preferredTime" name="preferredTime" class="form-control">
+                  <option value="平日白天（09:30 - 17:30）">平日白天（09:30 - 17:30）</option>
+                  <option value="平日晚間（18:30 - 21:00）">平日晚間（18:30 - 21:00）</option>
+                  <option value="週末彈性預約">週末彈性預約</option>
+                  <option value="線上視訊諮詢優先">線上視訊諮詢優先</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="clientMessage" class="form-label">5. 想了解的重點或備註事項</label>
+                <textarea id="clientMessage" name="message" rows="3" class="form-control" placeholder="歡迎簡述您目前的規劃需求、家庭狀況或合作想法..."></textarea>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                <span>送出預約諮詢申請</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+
+              <!-- 即時確認回饋訊息 -->
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite">
+                <h4>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span>已收到您的預約資訊！</span>
+                </h4>
+                <p id="feedbackSummary"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾 (Footer) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h2>楊語涵｜專業保險人</h2>
+          <p>資產傳承與風險管理｜用專業捍衛承諾，用同理守護幸福</p>
+        </div>
+        <nav class="footer-links" aria-label="頁尾導覽">
+          <a href="#top">回到首頁</a>
+          <a href="#about">關於我</a>
+          <a href="#expertise">核心服務</a>
+          <a href="#vision">職涯展望</a>
+          <a href="#contact">預約諮詢</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> 楊語涵 個人品牌與風險管理顧問. All Rights Reserved.</span>
+        <span>成為您一輩子的財務安全後盾</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 回到頂部浮動按鈕 -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="回到頁面頂部" title="回到頂部">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- 複製成功提示 Toast -->
+  <div class="toast-notification" id="toastNotification" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D8B775" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastMessage">已複製到剪貼簿</span>
+  </div>
+
+  <!-- 原生 JavaScript 互動控制 (Vanilla JS) -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. 年份自動更新 */
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      /* 2. 深淺色尊榮模式切換與 localStorage 狀態記憶 */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggle');
+      const iconSun = document.getElementById('iconSun');
+      const iconMoon = document.getElementById('iconMoon');
+      const themeStatusText = document.getElementById('themeStatusText');
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          iconSun.style.display = 'block';
+          iconMoon.style.display = 'none';
+          if (themeStatusText) themeStatusText.textContent = '深色';
+        } else {
+          iconSun.style.display = 'none';
+          iconMoon.style.display = 'block';
+          if (themeStatusText) themeStatusText.textContent = '淺色';
+        }
+        try {
+          localStorage.setItem('yuhan-portfolio-theme', theme);
+        } catch (e) {
+          // 忽略無痕模式或儲存權限限制
+        }
+      }
+
+      // 初始化主題（優先讀取使用者記憶，其次參考系統偏好）
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('yuhan-portfolio-theme');
+      } catch (e) {}
+
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyTheme('dark');
+      } else {
+        applyTheme('light');
+      }
+
+      themeToggleBtn.addEventListener('click', function () {
+        const current = htmlEl.getAttribute('data-theme');
+        const nextTheme = current === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        showToast(nextTheme === 'dark' ? '已切換為深色尊榮配色' : '已切換為淺色象牙白配色');
+      });
+
+      /* 2.5 背景音樂開關控制 (Vanilla JS Audio Controller) */
+      const bgMusic = document.getElementById('bg-music');
+      const musicToggleBtn = document.getElementById('musicToggle');
+      const musicStatusText = document.getElementById('musicStatusText');
+      let isMusicPlaying = false;
+
+      if (bgMusic) {
+        bgMusic.volume = 0.45;
+      }
+
+      function updateMusicUI(playing) {
+        isMusicPlaying = playing;
+        musicToggleBtn.setAttribute('aria-pressed', String(playing));
+        if (playing) {
+          musicToggleBtn.classList.add('is-playing');
+          if (musicStatusText) musicStatusText.textContent = '音樂：開啟';
+        } else {
+          musicToggleBtn.classList.remove('is-playing');
+          if (musicStatusText) musicStatusText.textContent = '音樂：關閉';
+        }
+      }
+
+      if (musicToggleBtn && bgMusic) {
+        musicToggleBtn.addEventListener('click', function () {
+          if (isMusicPlaying) {
+            bgMusic.pause();
+            updateMusicUI(false);
+            showToast('背景音樂已關閉');
+          } else {
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+              playPromise.then(function () {
+                updateMusicUI(true);
+                showToast('背景音樂已開啟');
+              }).catch(function () {
+                updateMusicUI(false);
+                showToast('瀏覽器限制音訊播放，請再點擊一次開啟');
+              });
+            } else {
+              updateMusicUI(true);
+            }
+          }
+        });
+
+        bgMusic.addEventListener('pause', function () {
+          if (isMusicPlaying) updateMusicUI(false);
+        });
+
+        bgMusic.addEventListener('play', function () {
+          if (!isMusicPlaying) updateMusicUI(true);
+        });
+      }
+
+      /* 3. 手機版漢堡選單抽屜控制 */
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const iconMenuOpen = document.getElementById('iconMenuOpen');
+      const iconMenuClose = document.getElementById('iconMenuClose');
+
+      function setDrawerState(isOpen) {
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) {
+          mobileDrawer.classList.add('open');
+          drawerBackdrop.classList.add('open');
+          iconMenuOpen.style.display = 'none';
+          iconMenuClose.style.display = 'block';
+          document.body.style.overflow = 'hidden';
+        } else {
+          mobileDrawer.classList.remove('open');
+          drawerBackdrop.classList.remove('open');
+          iconMenuOpen.style.display = 'block';
+          iconMenuClose.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      }
+
+      menuToggle.addEventListener('click', function () {
+        const isOpen = mobileDrawer.classList.contains('open');
+        setDrawerState(!isOpen);
+      });
+
+      drawerBackdrop.addEventListener('click', function () {
+        setDrawerState(false);
+      });
+
+      // 點擊手機選單內的連結自動收合
+      mobileDrawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setDrawerState(false);
+        });
+      });
+
+      // ESC 鍵收合手機選單
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+          setDrawerState(false);
+        }
+      });
+
+      /* 4. 滾動進度條、回到頂部按鈕與目前區塊 Active 高亮 */
+      const scrollProgress = document.getElementById('scrollProgress');
+      const backToTopBtn = document.getElementById('backToTop');
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+
+      function handleScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        scrollProgress.style.width = progress + '%';
+
+        // 回到頂部按鈕顯示控制
+        if (scrollTop > 420) {
+          backToTopBtn.classList.add('visible');
+        } else {
+          backToTopBtn.classList.remove('visible');
+        }
+
+        // 導覽列區塊 Active 高亮偵測
+        let currentSectionId = '';
+        sections.forEach(function (sec) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= 160 && rect.bottom >= 160) {
+            currentSectionId = sec.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(function (link) {
+          const target = link.getAttribute('data-section');
+          if (target && target === currentSectionId) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      backToTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* 5. IntersectionObserver 滾動漸入動畫 */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.12,
+          rootMargin: '0px 0px -30px 0px'
+        });
+
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      /* 6. 諮詢主題互動切換（支援服務卡片與展望卡片連動選取） */
+      const topicPills = document.querySelectorAll('.topic-pill');
+      const selectedTopicInput = document.getElementById('selectedTopic');
+
+      function selectConsultationTopic(topicValue) {
+        selectedTopicInput.value = topicValue;
+        topicPills.forEach(function (pill) {
+          const isMatch = pill.getAttribute('data-value') === topicValue;
+          pill.classList.toggle('active', isMatch);
+          pill.setAttribute('aria-checked', String(isMatch));
+        });
+      }
+
+      topicPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          selectConsultationTopic(pill.getAttribute('data-value'));
+        });
+      });
+
+      // 點擊核心服務卡片的預約連結時自動帶入對應主題
+      document.querySelectorAll('.select-topic-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          const topic = link.getAttribute('data-topic');
+          if (topic) {
+            selectConsultationTopic(topic);
+          }
+        });
+      });
+
+      // 職涯展望三大領域卡片點擊高亮切換並連動主題
+      const visionCards = document.querySelectorAll('.vision-card');
+      visionCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          visionCards.forEach(function (c) { c.classList.remove('is-selected'); });
+          card.classList.add('is-selected');
+          const topic = card.getAttribute('data-vision-topic');
+          if (topic) {
+            selectConsultationTopic(topic);
+          }
+        });
+      });
+
+      /* 7. 一鍵複製聯繫方式 (相容 iframe 環境的 execCommand 備援) */
+      const toastEl = document.getElementById('toastNotification');
+      const toastMsgEl = document.getElementById('toastMessage');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastMsgEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2600);
+      }
+
+      function copyTextToClipboard(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('已複製：' + text);
+        } catch (err) {
+          showToast('複製失敗，請手動選取複製');
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const textToCopy = btn.getAttribute('data-copy');
+          if (textToCopy) {
+            copyTextToClipboard(textToCopy);
+          }
+        });
+      });
+
+      /* 8. 預約表單驗證與即時回饋 */
+      const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwpksJpb24EZ3ekEk6QTBjSncmw75HfjaErV9-ShD5Hutd7BdwYxxt3w2ZILaXMmTy-/exec';
+
+      const form = document.getElementById('consultationForm');
+      const nameInput = document.getElementById('clientName');
+      const contactInput = document.getElementById('clientContact');
+      const timeSelect = document.getElementById('preferredTime');
+      const messageInput = document.getElementById('clientMessage');
+      const nameError = document.getElementById('nameError');
+      const contactError = document.getElementById('contactError');
+      const formFeedback = document.getElementById('formFeedback');
+      const feedbackSummary = document.getElementById('feedbackSummary');
+      const submitBtn = form.querySelector('.submit-btn');
+      const originalSubmitBtnHtml = submitBtn.innerHTML;
+
+      function clearFieldError(input, errorEl) {
+        input.classList.remove('has-error');
+        errorEl.classList.remove('visible');
+      }
+
+      nameInput.addEventListener('input', function () {
+        if (nameInput.value.trim()) clearFieldError(nameInput, nameError);
+      });
+
+      contactInput.addEventListener('input', function () {
+        if (contactInput.value.trim()) clearFieldError(contactInput, contactError);
+      });
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        let isValid = true;
+
+        const nameVal = nameInput.value.trim();
+        const contactVal = contactInput.value.trim();
+
+        if (!nameVal) {
+          nameInput.classList.add('has-error');
+          nameError.classList.add('visible');
+          isValid = false;
+        } else {
+          clearFieldError(nameInput, nameError);
+        }
+
+        if (!contactVal) {
+          contactInput.classList.add('has-error');
+          contactError.classList.add('visible');
+          isValid = false;
+        } else {
+          clearFieldError(contactInput, contactError);
+        }
+
+        if (!isValid) {
+          return;
+        }
+
+        const topicVal = selectedTopicInput.value;
+        const timeVal = timeSelect.value;
+        const rawMessage = messageInput.value.trim();
+        const combinedMessage = rawMessage
+          ? '【偏好時段：' + timeVal + '】' + rawMessage
+          : '【偏好時段：' + timeVal + '】';
+
+        // 對應 Google 試算表欄位結構 (name, phone, topic, message, source)
+        const payload = {
+          name: nameVal,
+          phone: contactVal,
+          topic: topicVal,
+          message: combinedMessage,
+          source: '楊語涵個人品牌網站'
+        };
+
+        // 防重複點擊：進入傳送中狀態
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.75';
+        submitBtn.style.cursor = 'not-allowed';
+        submitBtn.innerHTML = '<span>資料傳送中，請稍候...</span>';
+        formFeedback.classList.remove('show');
+
+        try {
+          // 使用 text/plain;charset=utf-8 發送 JSON 字串，完整避開 CORS OPTIONS 預檢請求
+          const response = await fetch(GAS_WEB_APP_URL, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error('HTTP 狀態碼錯誤：' + response.status);
+          }
+
+          const result = await response.json();
+          if (result && result.status === 'error') {
+            throw new Error(result.message || '試算表寫入發生錯誤');
+          }
+
+          feedbackSummary.innerHTML =
+            '感謝 <strong>' + escapeHtml(nameVal) + '</strong>！您預約的「<strong>' + escapeHtml(topicVal) +
+            '</strong>」（偏好時段：' + escapeHtml(timeVal) + '）已成功送出並同步至顧問預約系統。楊語涵顧問將於 24 小時內透過 <strong>' +
+            escapeHtml(contactVal) + '</strong> 親自與您聯繫。';
+
+          formFeedback.classList.add('show');
+          showToast('預約諮詢申請已成功寫入試算表！');
+
+          // 清空輸入欄位但保留主題選擇
+          nameInput.value = '';
+          contactInput.value = '';
+          messageInput.value = '';
+        } catch (err) {
+          feedbackSummary.innerHTML =
+            '很抱歉，系統暫時無法完成線上送出（' + escapeHtml(err.message || '網路連線異常') +
+            '）。請稍後再試，或直接加入 <strong>LINE ID : ra-yang</strong> 與楊語涵顧問聯繫！';
+          formFeedback.classList.add('show');
+          showToast('送出失敗，請檢查網路或改用 LINE ID : ra-yang 聯繫');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '';
+          submitBtn.style.cursor = '';
+          submitBtn.innerHTML = originalSubmitBtnHtml;
+        }
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+    })();
+  </script>
+</body>
+</html>
