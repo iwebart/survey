@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奢華命定選品測驗 | HERMÈS & CHANEL</title>
+    <!-- 引入 Google Fonts 增添精品感 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ========== 基礎變數與重設 ========== */
+        :root {
+            --bg-cream: #F9F7F4;
+            --card-bg: #FFFFFF;
+            --text-dark: #1E1C1A;
+            --text-muted: #6E6A65;
+            --accent-gold: #C5A059;
+            --accent-gold-hover: #A68442;
+            --price-red: #D93829;
+            --border-light: #E8E4DE;
+            --shadow-soft: 0 20px 50px rgba(30, 28, 26, 0.08);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-cream);
+            background-image: radial-gradient(#E5DFD5 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* ========== 主容器與卡片設計 ========== */
+        .app-container {
+            width: 100%;
+            max-width: 680px;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            position: relative;
+            min-height: 540px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 頂部裝飾條 */
+        .header-bar {
+            padding: 18px 28px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .brand-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            letter-spacing: 2px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .brand-logo span {
+            color: var(--accent-gold);
+        }
+
+        /* 進度條 */
+        .progress-wrapper {
+            width: 100%;
+            height: 4px;
+            background: #F0ECE6;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-gold), #E2C585);
+            transition: width 0.5s ease;
+        }
+
+        .step-indicator {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* ========== 畫面切換動畫 ========== */
+        .screen {
+            display: none;
+            padding: 40px 32px;
+            flex: 1;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== 歡迎首頁 ========== */
+        .intro-content {
+            text-align: center;
+        }
+
+        .intro-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .intro-title {
+            font-family: 'Playfair Display', 'Noto Sans TC', serif;
+            font-size: 2.2rem;
+            line-height: 1.3;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .intro-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 480px;
+            margin: 0 auto 36px;
+        }
+
+        /* 按鈕樣式 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 36px;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            outline: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--text-dark);
+            color: #FFFFFF;
+            box-shadow: 0 10px 20px rgba(30, 28, 26, 0.15);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(197, 160, 89, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-dark);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-dark);
+            background: #FAF8F5;
+        }
+
+        /* ========== 測驗問題頁 ========== */
+        .question-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 1.45rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .option-card {
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 20px 18px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+        }
+
+        .option-card:hover {
+            border-color: var(--accent-gold);
+            background: #FCF9F4;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(197, 160, 89, 0.12);
+        }
+
+        .option-card.selected {
+            border-color: var(--text-dark);
+            background: #F6F3EE;
+        }
+
+        .option-icon {
+            font-size: 1.6rem;
+            margin-bottom: 4px;
+        }
+
+        .option-title {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .option-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .nav-controls {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .btn-back {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 0;
+            transition: var(--transition);
+        }
+
+        .btn-back:hover {
+            color: var(--text-dark);
+        }
+
+        /* ========== 分析中動畫頁 ========== */
+        .loading-box {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .spinner {
+            width: 54px;
+            height: 54px;
+            border: 3px solid #EAE5DC;
+            border-top-color: var(--accent-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 24px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+        }
+
+        /* ========== 結果展示頁 ========== */
+        .result-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .result-subtitle {
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .result-title {
+            font-family: 'Playfair Display', 'Noto Sans TC', serif;
+            font-size: 1.8rem;
+        }
+
+        .product-showcase {
+            background: #FCFBF9;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .product-svg-wrapper {
+            width: 180px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .product-svg-wrapper svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 12px 16px rgba(0,0,0,0.08));
+        }
+
+        .product-brand {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .product-name {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .product-price-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--price-red);
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .product-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .tag {
+            background: #EFECE6;
+            color: var(--text-dark);
+            font-size: 0.78rem;
+            padding: 4px 12px;
+            border-radius: 50px;
+        }
+
+        .product-reason {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 480px;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* 次要推薦區塊 */
+        .runner-up {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border-light);
+            text-align: center;
+        }
+
+        .runner-up-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .runner-up-item {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .runner-up-item span {
+            color: var(--price-red);
+            margin-left: 8px;
+        }
+
+        /* 自訂訊息提示框 (取代 alert) */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--text-dark);
+            color: #FFF;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* ========== 聯絡表單彈窗 (Modal) ========== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 28, 26, 0.55);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 200;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 440px;
+            padding: 32px 28px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-light);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-dark);
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', 'Noto Sans TC', serif;
+            font-size: 1.45rem;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .modal-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .selected-product-badge {
+            background: #FCF9F4;
+            border: 1px solid var(--accent-gold);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .selected-product-badge span {
+            color: var(--price-red);
+            font-weight: 700;
+            white-space: nowrap;
+            margin-left: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border-light);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+            background: #FAF9F7;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: #FFFFFF;
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        /* ========== 響應式設計 (RWD) ========== */
+        @media (max-width: 600px) {
+            .screen {
+                padding: 28px 20px;
+            }
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .intro-title {
+                font-size: 1.75rem;
+            }
+            .question-text {
+                font-size: 1.25rem;
+            }
+            .result-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- 頂部導覽列 -->
+        <div class="header-bar">
+            <div class="brand-logo">LUXE <span>PICK</span></div>
+            <div class="step-indicator" id="stepIndicator">歡迎</div>
+        </div>
+        <div class="progress-wrapper">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- 畫面 1: 歡迎首頁 -->
+        <div class="screen active" id="introScreen">
+            <div class="intro-content">
+                <div class="intro-badge">Interactive Styling Guide</div>
+                <h1 class="intro-title">尋找屬於您的<br>夢幻精品單品</h1>
+                <p class="intro-desc">
+                    在 HERMÈS 與 CHANEL 之間猶豫不決嗎？<br>
+                    只需回答 4 個簡單問題，我們將為您精準匹配最適合的經典包款、皮夾與配件。
+                </p>
+                <button class="btn btn-primary" onclick="startQuiz()">開始測驗</button>
+            </div>
+        </div>
+
+        <!-- 畫面 2: 測驗問題頁 -->
+        <div class="screen" id="quizScreen">
+            <div class="question-header">
+                <div class="question-number" id="questionNumber">Question 01</div>
+                <h2 class="question-text" id="questionText">問題載入中...</h2>
+            </div>
+            <div class="options-grid" id="optionsGrid">
+                <!-- 由 JS 動態生成選項 -->
+            </div>
+            <div class="nav-controls">
+                <button class="btn-back" id="backBtn" onclick="prevQuestion()" style="visibility: hidden;">
+                    ← 返回上一題
+                </button>
+            </div>
+        </div>
+
+        <!-- 畫面 3: 分析中畫面 -->
+        <div class="screen" id="loadingScreen">
+            <div class="loading-box">
+                <div class="spinner"></div>
+                <p class="loading-text">正在為您挑選專屬命定單品...</p>
+            </div>
+        </div>
+
+        <!-- 畫面 4: 結果頁 -->
+        <div class="screen" id="resultScreen">
+            <div class="result-header">
+                <div class="result-subtitle">Your Perfect Match</div>
+                <h2 class="result-title">為您推薦的命定單品</h2>
+            </div>
+
+            <div class="product-showcase" id="productShowcase">
+                <!-- 由 JS 動態生成推薦產品 -->
+            </div>
+
+            <div class="result-actions">
+                <button class="btn btn-primary" onclick="openContactModal()">我喜歡~請和我連絡</button>
+                <button class="btn btn-outline" onclick="restartQuiz()">重新測驗</button>
+            </div>
+
+            <div class="runner-up" id="runnerUpBox">
+                <!-- 次要推薦 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示訊息框 -->
+    <div class="toast" id="toastMsg">已複製推薦結果！</div>
+
+    <!-- 聯絡我們表單彈窗 -->
+    <div class="modal-overlay" id="contactModal" onclick="handleOverlayClick(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeContactModal()" aria-label="關閉">&times;</button>
+            <h3 class="modal-title">專人為您服務</h3>
+            <p class="modal-subtitle">請留下您的聯絡方式，我們的精品顧問將盡快為您保留商品與提供報價諮詢。</p>
+            
+            <div class="selected-product-badge" id="modalProductBadge">
+                <div id="modalProductName">商品名稱</div>
+                <span id="modalProductPrice">NT$ 0</span>
+            </div>
+
+            <form id="contactForm" onsubmit="submitToGoogleSheet(event)">
+                <div class="form-group">
+                    <label class="form-label" for="userName">您的姓名 / 稱呼 *</label>
+                    <input type="text" id="userName" class="form-input" placeholder="例如：陳小姐" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="userPhone">聯絡電話 / LINE ID *</label>
+                    <input type="text" id="userPhone" class="form-input" placeholder="例如：0912-345-678" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="userEmail">電子郵件 (選填)</label>
+                    <input type="email" id="userEmail" class="form-input" placeholder="例如：name@example.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="userNote">備註需求 (選填)</label>
+                    <textarea id="userNote" class="form-input" rows="2" placeholder="想詢問的顏色、配送方式或方便聯絡時段"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">送出預約諮詢</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 【重要設定】請將下方網址替換為您部署後的 Google Apps Script 網頁應用程式網址
+         */
+        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxRE_llmskQfsJpiqYSa_ronBLaUDtHOH6KUaQ_DjrjMHTsFMnlN8qaRniSm-guvrnu/exec';
+
+        /**
+         * 1. 產品資料庫（對應圖片中的 8 款 HERMÈS 與 CHANEL 產品）
+         * 使用內建精緻 SVG 圖示作為視覺展示，確保離線與各種裝置皆能完美呈現
+         */
+        const products = [
+            {
+                id: 'hermes_kelly_wallet',
+                brand: 'HERMÈS',
+                name: 'HERMES 愛馬仕 Kelly 長夾',
+                price: 49800,
+                priceFormatted: 'NT$ 49,800',
+                tags: ['實用皮件', '溫潤焦糖棕', '經典扣飾'],
+                reason: '您重視日常實用性與低調質感！Kelly 長夾擁有極具辨識度的金屬旋轉鎖扣與溫潤棕色皮革，無論是日常通勤或放進大包中都顯得優雅大方。',
+                attributes: { type: 'slg', brand: 'hermes', style: 'classic', budget: 'mid' },
+                svg: `<svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="25" y="45" width="150" height="72" rx="6" fill="#B5713B"/>
+                        <rect x="25" y="45" width="150" height="32" rx="4" fill="#C47E45"/>
+                        <rect x="25" y="68" width="150" height="10" fill="#9E5E2D" opacity="0.5"/>
+                        <rect x="25" y="69" width="150" height="7" fill="#D18A52"/>
+                        <rect x="82" y="65" width="36" height="15" rx="2" fill="#E8ECEF" stroke="#B0B7BC" stroke-width="1"/>
+                        <circle cx="100" cy="72.5" r="3" fill="#8C9398"/>
+                      </svg>`
+            },
+            {
+                id: 'hermes_garden_party',
+                brand: 'HERMÈS',
+                name: 'HERMES 愛馬仕 Garden Party',
+                price: 168000,
+                priceFormatted: 'NT$ 168,000',
+                tags: ['大容量托特', '日常通勤', '溫柔大地色'],
+                reason: '這款包是都會女子的完美夥伴！溫潤的焦糖色牛皮搭配超實用的大容量設計，無論是上班文件、逛街戰利品或輕旅行都能輕鬆收納。',
+                attributes: { type: 'bag', brand: 'hermes', style: 'classic', budget: 'high' },
+                svg: `<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M68 65 C68 20, 132 20, 132 65" fill="none" stroke="#B2744C" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M45 65 L155 65 L168 135 C168 142, 160 148, 150 148 L50 148 C40 148, 32 142, 32 135 Z" fill="#C68860"/>
+                        <path d="M68 65 L75 110 M132 65 L125 110" stroke="#9F633E" stroke-width="2" opacity="0.4"/>
+                        <circle cx="100" cy="76" r="4" fill="#E5E9EC"/>
+                      </svg>`
+            },
+            {
+                id: 'hermes_mini_constance',
+                brand: 'HERMÈS',
+                name: 'HERMES 愛馬仕 Mini Constance',
+                price: 368000,
+                priceFormatted: 'NT$ 368,000',
+                tags: ['夢幻櫻花粉', '收藏級逸品', '晚宴焦點'],
+                reason: '您擁有極致的精品眼光！Mini Constance 搭配夢幻粉色與標誌性銀色 H 扣，是無數藏家夢寐以求的頂級單品，背上它立刻成為全場焦點。',
+                attributes: { type: 'bag', brand: 'hermes', style: 'sweet', budget: 'luxury' },
+                svg: `<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M40 70 C40 25, 160 25, 160 70" fill="none" stroke="#E5B6C8" stroke-width="4"/>
+                        <rect x="42" y="55" width="116" height="80" rx="18" fill="#F2C6D7"/>
+                        <path d="M42 75 Q100 112 158 75 L158 55 Q158 55 140 55 L60 55 Q42 55 42 55 Z" fill="#F7D3E1"/>
+                        <path d="M84 92 L92 92 L92 104 L108 104 L108 92 L116 92 L116 122 L108 122 L108 110 L92 110 L92 122 L84 122 Z" fill="#E8ECEF" stroke="#BDC3C7" stroke-width="1"/>
+                      </svg>`
+            },
+            {
+                id: 'hermes_scarf',
+                brand: 'HERMÈS',
+                name: 'HERMES 愛馬仕 H 幾何絲巾',
+                price: 9800,
+                priceFormatted: 'NT$ 9,800',
+                tags: ['高CP值入門', '百搭配件', '藍灰知性'],
+                reason: '想以親民預算入手頂級精品，愛馬仕絲巾是絕對的首選！藍灰色調的幾何 H 圖騰知性優雅，綁在包包提把、頸間或作為髮飾都能瞬間提升質感。',
+                attributes: { type: 'accessory', brand: 'hermes', style: 'classic', budget: 'entry' },
+                svg: `<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="45" y="20" width="110" height="110" rx="4" fill="#6F8FAF"/>
+                        <rect x="53" y="28" width="94" height="94" fill="none" stroke="#DCE5EF" stroke-width="2"/>
+                        <path d="M68 42 L84 42 L84 68 L116 68 L116 42 L132 42 L132 108 L116 108 L116 82 L84 82 L84 108 L68 108 Z" fill="#466280" opacity="0.85"/>
+                        <path d="M45 20 L155 130 M155 20 L45 130" stroke="#FFFFFF" stroke-width="1" opacity="0.25"/>
+                      </svg>`
+            },
+            {
+                id: 'chanel_chain_pouch',
+                brand: 'CHANEL',
+                name: 'CHANEL 香奈兒 鏈條手機包',
+                price: 56800,
+                priceFormatted: 'NT$ 56,800',
+                tags: ['輕便隨行', '菱格紋經典', '酷黑俐落'],
+                reason: '您追求輕盈自在又不失時尚感的穿搭！這款黑色菱格紋鏈條包精巧俐落，剛好裝進手機與卡片，是日常出門與逛街最時尚的隨身單品。',
+                attributes: { type: 'slg', brand: 'chanel', style: 'edgy', budget: 'mid' },
+                svg: `<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M72 52 C72 15, 128 15, 128 52" fill="none" stroke="#7A7D82" stroke-width="3" stroke-dasharray="4 2"/>
+                        <rect x="65" y="48" width="70" height="100" rx="10" fill="#2E3035"/>
+                        <path d="M65 70 L135 120 M65 100 L135 148 M135 70 L65 120 M135 100 L65 148" stroke="#45484F" stroke-width="1.5"/>
+                        <circle cx="95" cy="95" r="7" fill="none" stroke="#C5C9CE" stroke-width="2"/>
+                        <circle cx="105" cy="95" r="7" fill="none" stroke="#C5C9CE" stroke-width="2"/>
+                      </svg>`
+            },
+            {
+                id: 'chanel_19',
+                brand: 'CHANEL',
+                name: 'CHANEL 香奈兒 19 肩背包',
+                price: 138000,
+                priceFormatted: 'NT$ 138,000',
+                tags: ['率性慵懶', '夢幻薰衣草紫', '雙色金屬鏈'],
+                reason: '您不喜歡一成不變，偏愛帶有個性與溫柔衝突美的設計！香奈兒 19 包以蓬鬆的大菱格紋搭配浪漫紫色，展現出無可取代的法式慵懶魅力。',
+                attributes: { type: 'bag', brand: 'chanel', style: 'sweet', budget: 'high' },
+                svg: `<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M55 60 C55 20, 145 20, 145 60" fill="none" stroke="#D4AF37" stroke-width="5" stroke-dasharray="6 3"/>
+                        <rect x="38" y="55" width="124" height="75" rx="14" fill="#9A72A8"/>
+                        <path d="M38 78 L162 78 M38 102 L162 102 M72 55 L72 130 M100 55 L100 130 M128 55 L128 130" stroke="#7E598B" stroke-width="1.5" opacity="0.6"/>
+                        <path d="M38 55 L162 55 L155 92 L45 92 Z" fill="#A982B7"/>
+                        <circle cx="95" cy="92" r="8" fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+                        <circle cx="105" cy="92" r="8" fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+                      </svg>`
+            },
+            {
+                id: 'chanel_earrings',
+                brand: 'CHANEL',
+                name: 'CHANEL 香奈兒 CC 水鑽耳環',
+                price: 17800,
+                priceFormatted: 'NT$ 17,800',
+                tags: ['輕奢亮點', '閃耀水鑽', '約會必備'],
+                reason: '您懂得用精緻的小細節為整體造型畫龍點睛！這款經典雙 C 水鑽耳環在燈光下閃耀動人，輕鬆入手就能為日常穿搭增添滿滿的華麗儀式感。',
+                attributes: { type: 'accessory', brand: 'chanel', style: 'sweet', budget: 'entry' },
+                svg: `<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="translate(68, 35)">
+                            <rect x="6" y="0" width="12" height="16" rx="2" fill="#E8D8B0" stroke="#D4AF37" stroke-width="1.5"/>
+                            <path d="M12 16 L12 32" stroke="#D4AF37" stroke-width="3"/>
+                            <circle cx="6" cy="48" r="14" fill="none" stroke="#E5C878" stroke-width="5"/>
+                            <circle cx="18" cy="48" r="14" fill="none" stroke="#E5C878" stroke-width="5"/>
+                        </g>
+                        <g transform="translate(112, 35)">
+                            <rect x="6" y="0" width="12" height="16" rx="2" fill="#E8D8B0" stroke="#D4AF37" stroke-width="1.5"/>
+                            <path d="M12 16 L12 32" stroke="#D4AF37" stroke-width="3"/>
+                            <circle cx="6" cy="48" r="14" fill="none" stroke="#E5C878" stroke-width="5"/>
+                            <circle cx="18" cy="48" r="14" fill="none" stroke="#E5C878" stroke-width="5"/>
+                        </g>
+                      </svg>`
+            },
+            {
+                id: 'chanel_coco_flap',
+                brand: 'CHANEL',
+                name: 'CHANEL 香奈兒 Coco 經典包',
+                price: 248000,
+                priceFormatted: 'NT$ 248,000',
+                tags: ['永恆經典', '保值首選', '優雅霸氣'],
+                reason: '您追求的是能陪伴一輩子的永恆經典！香奈兒黑色菱格紋 Coco Flap 無論出席重要晚宴或正式場合都無可挑剔，是每個精品愛好者衣櫃裡最值得的投資。',
+                attributes: { type: 'bag', brand: 'chanel', style: 'edgy', budget: 'luxury' },
+                svg: `<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M52 55 C52 15, 148 15, 148 55" fill="none" stroke="#8F9499" stroke-width="4" stroke-dasharray="5 2"/>
+                        <rect x="35" y="52" width="130" height="80" rx="8" fill="#2A2C30"/>
+                        <path d="M35 65 L100 130 M35 95 L70 130 M65 52 L145 132 M105 52 L165 112 M165 65 L100 130 M135 52 L55 132 M95 52 L35 112" stroke="#42454B" stroke-width="1.2"/>
+                        <path d="M35 52 L165 52 L165 92 Q100 105 35 92 Z" fill="#32353A"/>
+                        <rect x="88" y="88" width="24" height="14" rx="2" fill="#B5BAC0"/>
+                        <circle cx="96" cy="95" r="4" fill="none" stroke="#2A2C30" stroke-width="1.2"/>
+                        <circle cx="104" cy="95" r="4" fill="none" stroke="#2A2C30" stroke-width="1.2"/>
+                      </svg>`
+            }
+        ];
+
+        /**
+         * 2. 測驗問題設定
+         */
+        const questions = [
+            {
+                number: 'Question 01',
+                text: '這次入手精品，您最想尋找哪一類型的單品？',
+                options: [
+                    { icon: '👜', title: '經典包款', sub: '出門最吸睛的主角，容量與造型兼具', key: 'type', value: 'bag' },
+                    { icon: '👛', title: '皮夾 / 隨身小包', sub: '精巧實用，裝得下手機與重要卡片', key: 'type', value: 'slg' },
+                    { icon: '🧣', title: '絲巾 / 飾品', sub: '用精緻細節為日常穿搭畫龍點睛', key: 'type', value: 'accessory' },
+                    { icon: '✨', title: '都可以，看緣分', sub: '只要夠美夠適合我就好', key: 'type', value: 'any' }
+                ]
+            },
+            {
+                number: 'Question 02',
+                text: '哪一個精品品牌更讓您心動？',
+                options: [
+                    { icon: '🧡', title: 'HERMÈS 愛馬仕', sub: '低調內斂、頂級皮革工藝與溫潤色調', key: 'brand', value: 'hermes' },
+                    { icon: '🖤', title: 'CHANEL 香奈兒', sub: '優雅浪漫、經典菱格紋與摩登魅力', key: 'brand', value: 'chanel' },
+                    { icon: '👑', title: '兩者都很喜歡', sub: '不限品牌，想看最符合我氣質的推薦', key: 'brand', value: 'any' }
+                ]
+            },
+            {
+                number: 'Question 03',
+                text: '您平時的穿搭與色彩偏好偏向哪一種？',
+                options: [
+                    { icon: '☕', title: '知性大地 / 經典百搭', sub: '焦糖棕、藍灰、米白，溫柔耐看', key: 'style', value: 'classic' },
+                    { icon: '🌸', title: '甜美夢幻 / 溫柔亮點', sub: '櫻花粉、薰衣草紫、閃耀水鑽', key: 'style', value: 'sweet' },
+                    { icon: '🕶️', title: '俐落帥氣 / 都會酷黑', sub: '黑色經典、極簡線條、氣場全開', key: 'style', value: 'edgy' }
+                ]
+            },
+            {
+                number: 'Question 04',
+                text: '這次預計的購物預算區間大約落在？',
+                options: [
+                    { icon: '💎', title: 'NT$ 20,000 以下', sub: '輕鬆入手的輕奢入門配件', key: 'budget', value: 'entry' },
+                    { icon: '🎁', title: 'NT$ 40,000 ~ 60,000', sub: '犒賞自己的高質感小皮件', key: 'budget', value: 'mid' },
+                    { icon: '🌟', title: 'NT$ 130,000 ~ 170,000', sub: '日常與約會兼顧的夢想包款', key: 'budget', value: 'high' },
+                    { icon: '🏆', title: 'NT$ 200,000 以上', sub: '直上永恆經典與收藏級逸品', key: 'budget', value: 'luxury' }
+                ]
+            }
+        ];
+
+        // 狀態管理
+        let currentStep = 0;
+        let userAnswers = {};
+        let currentBestProduct = null;
+
+        // DOM 元素參照
+        const introScreen = document.getElementById('introScreen');
+        const quizScreen = document.getElementById('quizScreen');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const resultScreen = document.getElementById('resultScreen');
+        const progressBar = document.getElementById('progressBar');
+        const stepIndicator = document.getElementById('stepIndicator');
+        const questionNumber = document.getElementById('questionNumber');
+        const questionText = document.getElementById('questionText');
+        const optionsGrid = document.getElementById('optionsGrid');
+        const backBtn = document.getElementById('backBtn');
+
+        // 切換顯示畫面
+        function showScreen(screenEl) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            screenEl.classList.add('active');
+        }
+
+        // 開始測驗
+        function startQuiz() {
+            currentStep = 0;
+            userAnswers = {};
+            renderQuestion();
+            showScreen(quizScreen);
+        }
+
+        // 渲染當前問題
+        function renderQuestion() {
+            const q = questions[currentStep];
+            questionNumber.textContent = q.number;
+            questionText.textContent = q.text;
+            stepIndicator.textContent = `${currentStep + 1} / ${questions.length}`;
+            progressBar.style.width = `${((currentStep + 1) / questions.length) * 100}%`;
+
+            backBtn.style.visibility = currentStep > 0 ? 'visible' : 'hidden';
+
+            optionsGrid.innerHTML = '';
+            q.options.forEach(opt => {
+                const card = document.createElement('div');
+                card.className = 'option-card';
+                if (userAnswers[opt.key] === opt.value) {
+                    card.classList.add('selected');
+                }
+                card.innerHTML = `
+                    <div class="option-icon">${opt.icon}</div>
+                    <div class="option-title">${opt.title}</div>
+                    <div class="option-sub">${opt.sub}</div>
+                `;
+                card.addEventListener('click', () => selectOption(opt.key, opt.value, card));
+                optionsGrid.appendChild(card);
+            });
+        }
+
+        // 選擇答案並自動前往下一題
+        function selectOption(key, value, cardEl) {
+            userAnswers[key] = value;
+
+            // 視覺回饋
+            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            cardEl.classList.add('selected');
+
+            setTimeout(() => {
+                if (currentStep < questions.length - 1) {
+                    currentStep++;
+                    renderQuestion();
+                } else {
+                    calculateResult();
+                }
+            }, 260);
+        }
+
+        // 返回上一題
+        function prevQuestion() {
+            if (currentStep > 0) {
+                currentStep--;
+                renderQuestion();
+            }
+        }
+
+        // 計算最匹配的產品
+        function calculateResult() {
+            stepIndicator.textContent = '分析中';
+            showScreen(loadingScreen);
+
+            // 權重計分邏輯
+            const scored = products.map(product => {
+                let score = 0;
+                const attr = product.attributes;
+
+                // 單品類型權重最高
+                if (userAnswers.type === 'any') score += 2;
+                else if (userAnswers.type === attr.type) score += 5;
+
+                // 品牌偏好
+                if (userAnswers.brand === 'any') score += 2;
+                else if (userAnswers.brand === attr.brand) score += 4;
+
+                // 預算區間
+                if (userAnswers.budget === attr.budget) score += 4;
+
+                // 穿搭風格
+                if (userAnswers.style === attr.style) score += 3;
+
+                return { ...product, score };
+            });
+
+            // 依據分數由高至低排序
+            scored.sort((a, b) => b.score - a.score);
+
+            const best = scored[0];
+            const runnerUp = scored[1];
+            currentBestProduct = best;
+
+            // 模擬分析儀式感延遲 1 秒後顯示結果
+            setTimeout(() => {
+                renderResult(best, runnerUp);
+                stepIndicator.textContent = '測驗完成';
+                progressBar.style.width = '100%';
+                showScreen(resultScreen);
+            }, 950);
+        }
+
+        // 渲染結果頁面
+        function renderResult(best, runnerUp) {
+            const showcase = document.getElementById('productShowcase');
+            const tagsHtml = best.tags.map(t => `<span class="tag">#${t}</span>`).join('');
+
+            showcase.innerHTML = `
+                <div class="product-svg-wrapper">${best.svg}</div>
+                <div class="product-brand">${best.brand}</div>
+                <div class="product-name">${best.name}</div>
+                <div class="product-price-label">網上價格</div>
+                <div class="product-price">${best.priceFormatted}</div>
+                <div class="product-tags">${tagsHtml}</div>
+                <p class="product-reason">${best.reason}</p>
+            `;
+
+            const runnerUpBox = document.getElementById('runnerUpBox');
+            runnerUpBox.innerHTML = `
+                <div class="runner-up-title">也許您也會喜歡</div>
+                <div class="runner-up-item">${runnerUp.name} <span>${runnerUp.priceFormatted}</span></div>
+            `;
+        }
+
+        // 複製結果至剪貼簿 (相容 iframe 環境)
+        function copyResult() {
+            if (!currentBestProduct) return;
+            const text = `我在【LUXE PICK 奢華命定選品測驗】抽中的夢幻單品是：\n${currentBestProduct.name}（${currentBestProduct.priceFormatted}）\n特色：${currentBestProduct.tags.join('、')}`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製推薦結果！快去分享吧');
+            } catch (err) {
+                showToast('複製失敗，請手動選取文字');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // 顯示提示框
+        function showToast(msg) {
+            const toast = document.getElementById('toastMsg');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // 開啟聯絡表單彈窗
+        function openContactModal() {
+            if (!currentBestProduct) return;
+            document.getElementById('modalProductName').textContent = currentBestProduct.name;
+            document.getElementById('modalProductPrice').textContent = currentBestProduct.priceFormatted;
+            document.getElementById('contactModal').classList.add('active');
+        }
+
+        // 關閉聯絡表單彈窗
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.remove('active');
+        }
+
+        // 點擊背景遮罩關閉彈窗
+        function handleOverlayClick(e) {
+            if (e.target.id === 'contactModal') {
+                closeContactModal();
+            }
+        }
+
+        /**
+         * 送出表單資料至 Google 試算表 (GAS)
+         * 避開 CORS 錯誤關鍵：
+         * 1. 使用 mode: 'no-cors'
+         * 2. 使用 Content-Type: 'text/plain;charset=utf-8' (避免觸發瀏覽器 OPTIONS 預檢請求)
+         */
+        async function submitToGoogleSheet(event) {
+            event.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = '資料傳送中...';
+
+            // 整理要寫入試算表的資料物件（欄位需與 Code.gs 完全對應）
+            const payload = {
+                name: document.getElementById('userName').value.trim(),
+                phone: document.getElementById('userPhone').value.trim(),
+                email: document.getElementById('userEmail').value.trim(),
+                note: document.getElementById('userNote').value.trim(),
+                productName: currentBestProduct ? currentBestProduct.name : '',
+                productBrand: currentBestProduct ? currentBestProduct.brand : '',
+                productPrice: currentBestProduct ? currentBestProduct.priceFormatted : '',
+                // 附上測驗選項方便業務了解客戶偏好
+                quizAnswers: JSON.stringify(userAnswers)
+            };
+
+            // 檢查是否尚未填入真實的 GAS 網址
+            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+                setTimeout(() => {
+                    showToast('【展示模式】已模擬送出！請至程式碼填入您的 GAS 網址。');
+                    document.getElementById('contactForm').reset();
+                    closeContactModal();
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }, 600);
+                return;
+            }
+
+            try {
+                await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // 關鍵：避開 GAS 跨網域 CORS 阻擋
+                    headers: {
+                        // 關鍵：使用 text/plain 屬於簡單請求，不會觸發 CORS Preflight (OPTIONS)
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                // no-cors 模式下無法讀取 response 內容，若無拋出網路例外即代表已送達 GAS
+                showToast('感謝您！顧問將於近日與您聯繫 ✨');
+                document.getElementById('contactForm').reset();
+                closeContactModal();
+            } catch (error) {
+                console.error('寫入 Google 試算表失敗:', error);
+                showToast('傳送發生錯誤，請稍後再試或直接聯繫客服。');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        }
+
+        // 重新測驗
+        function restartQuiz() {
+            currentStep = 0;
+            userAnswers = {};
+            progressBar.style.width = '0%';
+            stepIndicator.textContent = '歡迎';
+            showScreen(introScreen);
+        }
+    </script>
+</body>
+</html>
